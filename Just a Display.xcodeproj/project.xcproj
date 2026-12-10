@@ -46,7 +46,7 @@
         "INFOPLIST_KEY_NSCameraUsageDescription": "Wird benötigt, um das Bild deiner Capture Card anzuzeigen.",
         "INFOPLIST_KEY_NSMicrophoneUsageDescription": "Wird benötigt, um den Ton deiner Capture Card wiederzugeben.",
         "LD_RUNPATH_SEARCH_PATHS": "@executable_path/../Frameworks",
-        "MARKETING_VERSION": "1.0",
+        "MARKETING_VERSION": "1.0.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "io.github.danedit.JustADisplay",
         "PRODUCT_MODULE_NAME": "JustADisplay",
         "PRODUCT_NAME": "Just a Display",

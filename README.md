@@ -43,7 +43,7 @@ Es gibt keine Netzwerk-Berechtigung, die Sandbox blockiert also jeden Internetzu
 
 ## Installation
 
-1. Lade die neueste `Just-a-Display-x.y.zip` unter [Releases](https://github.com/DanEdit/just-a-display/releases) herunter und entpacke sie.
+1. Lade die neueste `Just-a-Display-x.y.z.zip` unter [Releases](https://github.com/DanEdit/just-a-display/releases) herunter und entpacke sie.
 2. Verschiebe **Just a Display.app** in deinen Programme-Ordner.
 3. Die App ist nicht von Apple notarisiert, daher blockiert macOS sie beim ersten Start. Öffne **Systemeinstellungen › Datenschutz & Sicherheit** und klicke auf **Trotzdem öffnen**.
 4. Erlaube den Zugriff auf Kamera und Mikrofon, wenn danach gefragt wird. Die Mikrofon-Berechtigung ist nötig, um den Ton der Capture Card zu empfangen.
