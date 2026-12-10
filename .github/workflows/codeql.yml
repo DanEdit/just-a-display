@@ -1,0 +1,47 @@
+# CodeQL-Sicherheitsanalyse für Just a Display (nur Swift).
+name: "CodeQL"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '28 21 * * 2'
+
+jobs:
+  analyze:
+    name: Analyze (swift)
+    # Das Projekt nutzt das textbasierte Projektformat von Xcode 27.
+    # Auf macos-latest ist nur Xcode 26 installiert, daher das Xcode-27-Image.
+    runs-on: xcode-27
+    permissions:
+      security-events: write
+      contents: read
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4
+      with:
+        languages: swift
+        build-mode: manual
+
+    # Debug-Build ohne Code-Signierung, damit kein Apple-Entwicklerkonto nötig ist.
+    - name: Build
+      run: |
+        xcodebuild \
+          -project "Just a Display.xcodeproj" \
+          -scheme "Just a Display" \
+          -configuration Debug \
+          -destination "generic/platform=macOS" \
+          -derivedDataPath build/DerivedData \
+          CODE_SIGNING_ALLOWED=NO \
+          clean build
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v4
+      with:
+        category: "/language:swift"
