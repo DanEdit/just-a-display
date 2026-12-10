@@ -22,7 +22,7 @@
 ## Geräteauswahl
 
 - **Video:** Verwendet wird das erste externe Videogerät (USB/Thunderbolt). Das kann eine Capture Card, aber auch eine externe USB-Webcam sein. Eingebaute Kameras und Continuity-Kameras werden ignoriert. Solange das aktuelle Gerät angeschlossen bleibt, wird nicht gewechselt.
-- **Audio:** Capture Cards melden ihren Ton als eigenes Audiogerät. Die App sucht unter den externen Audiogeräten und Mikrofonen eines, das zum Videogerät passt: gleiche Modell-ID, ein Gerätename enthält den anderen, oder beide Namen teilen ein Wort mit mehr als zwei Buchstaben (z. B. „Elgato“). Gibt es kein passendes Gerät, bleibt die App stumm. Hat ein Mikrofon zufällig einen passenden Namen, wird es verwendet.
+- **Audio:** Capture Cards melden ihren Ton als eigenes Audiogerät. Die App sucht unter den externen Audiogeräten und Mikrofonen eines, das zum Videogerät passt: gleiche Modell-ID, ein Gerätename enthält den anderen, oder beide Namen teilen ein Wort mit mehr als zwei Buchstaben (z. B. den Herstellernamen). Gibt es kein passendes Gerät, bleibt die App stumm. Hat ein Mikrofon zufällig einen passenden Namen, wird es verwendet.
 
 ## Datenschutz
 
@@ -39,7 +39,7 @@ Es gibt keine Netzwerk-Berechtigung, die Sandbox blockiert also jeden Internetzu
 ## Voraussetzungen
 
 - macOS 14 Sonoma oder neuer (Apple Silicon oder Intel)
-- Eine UVC-kompatible Capture Card (die meisten USB-Capture-Cards, z. B. Elgato, AVerMedia, einfache HDMI-zu-USB-Sticks)
+- Eine UVC-kompatible Capture Card (die meisten USB-Capture-Cards, auch einfache HDMI-zu-USB-Sticks)
 
 ## Installation
 
@@ -50,7 +50,7 @@ Es gibt keine Netzwerk-Berechtigung, die Sandbox blockiert also jeden Internetzu
 
 ## Selbst bauen
 
-Das Projekt verwendet das neue textbasierte Projektformat von Xcode, daher wird eine aktuelle Xcode-Version benötigt.
+Das Projekt verwendet das neue textbasierte Projektformat von Xcode, daher wird **Xcode 27 oder neuer** benötigt.
 
 - **In Xcode:** Öffne `Just a Display.xcodeproj`, wähle unter *Signing & Capabilities* dein Team (oder *Sign to Run Locally*) und drücke ⌘R.
 - **Release-Zip:** Führe `Scripts/build-release.sh` aus. Das Skript erstellt einen Universal-Build in `build/`.
