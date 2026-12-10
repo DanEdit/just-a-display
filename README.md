@@ -1,57 +1,62 @@
 <p align="center">
-  <img src="JustADisplay/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="128" alt="Just a Display icon">
+  <img src="JustADisplay/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="128" alt="Just a Display Icon">
 </p>
 
 <h1 align="center">Just a Display</h1>
 
 <p align="center">
-  A minimal macOS app that turns your Mac into a monitor for a USB/Thunderbolt capture card.<br>
-  No buttons, no settings, no network. Just the picture.
+  Eine minimalistische macOS-App, die deinen Mac zum Monitor für eine USB-/Thunderbolt-Capture-Card macht.<br>
+  Keine Buttons, keine Einstellungen, kein Netzwerk. Nur das Bild.
 </p>
 
 ---
 
-## Features
+## Funktionen
 
-- **Best quality automatically.** Picks the capture card's highest resolution, then the highest frame rate, and prefers uncompressed formats (e.g. YUV) over MJPEG.
-- **Low latency.** Frames go straight from the card to the GPU via `AVCaptureVideoPreviewLayer`, without passing through app code.
-- **Audio passthrough.** Plays the capture card's own audio. Microphones are never used.
-- **Plug and play.** Detects when a capture card is connected or disconnected.
-- **Full screen.** Double-click the picture.
+- **Automatisch beste Qualität.** Wählt die höchste Auflösung der Capture Card, dann die höchste Bildrate, und bevorzugt unkomprimierte Formate (z. B. YUV) gegenüber komprimierten (z. B. MJPEG).
+- **Geringe Latenz.** Die Bilder gehen über `AVCaptureVideoPreviewLayer` direkt von der Karte zur GPU, ohne durch App-Code zu laufen.
+- **Ton-Durchleitung.** Spielt den Ton des Audiogeräts ab, das zur Capture Card gehört (siehe [Geräteauswahl](#geräteauswahl)).
+- **Plug and Play.** Erkennt automatisch, wenn eine Capture Card angesteckt oder abgezogen wird.
+- **Vollbild.** Doppelklick auf das Bild.
 
-## Privacy
+## Geräteauswahl
 
-Just a Display only talks to your capture card. It runs in the macOS App Sandbox, and these are **all** of its entitlements ([`JustADisplay.entitlements`](JustADisplay/JustADisplay.entitlements)):
+- **Video:** Verwendet wird das erste externe Videogerät (USB/Thunderbolt). Das kann eine Capture Card, aber auch eine externe USB-Webcam sein. Eingebaute Kameras und Continuity-Kameras werden ignoriert. Solange das aktuelle Gerät angeschlossen bleibt, wird nicht gewechselt.
+- **Audio:** Capture Cards melden ihren Ton als eigenes Audiogerät. Die App sucht unter den externen Audiogeräten und Mikrofonen eines, das zum Videogerät passt: gleiche Modell-ID, ein Gerätename enthält den anderen, oder beide Namen teilen ein Wort mit mehr als zwei Buchstaben (z. B. „Elgato“). Gibt es kein passendes Gerät, bleibt die App stumm. Hat ein Mikrofon zufällig einen passenden Namen, wird es verwendet.
 
-| Entitlement | Why |
+## Datenschutz
+
+Just a Display läuft in der macOS App Sandbox. Das sind **alle** Berechtigungen der App ([`JustADisplay.entitlements`](JustADisplay/JustADisplay.entitlements)):
+
+| Berechtigung | Wozu |
 |---|---|
-| `com.apple.security.app-sandbox` | Isolates the app from the rest of the system |
-| `com.apple.security.device.camera` | Read the capture card's video |
-| `com.apple.security.device.audio-input` | Read the capture card's audio |
+| `com.apple.security.app-sandbox` | Isoliert die App vom Rest des Systems |
+| `com.apple.security.device.camera` | Bild der Capture Card lesen |
+| `com.apple.security.device.audio-input` | Ton der Capture Card lesen |
 
-There is no network entitlement, so the sandbox blocks all internet access. The app reads and writes no files. Only external video devices are used; built-in and Continuity cameras are ignored.
+Es gibt keine Netzwerk-Berechtigung, die Sandbox blockiert also jeden Internetzugriff. Die App liest und schreibt keine Dateien.
 
-## Requirements
+## Voraussetzungen
 
-- macOS 14 Sonoma or later (Apple silicon or Intel)
-- A UVC-compatible capture card (most USB capture cards, e.g. Elgato, AVerMedia, generic HDMI-to-USB sticks)
+- macOS 14 Sonoma oder neuer (Apple Silicon oder Intel)
+- Eine UVC-kompatible Capture Card (die meisten USB-Capture-Cards, z. B. Elgato, AVerMedia, einfache HDMI-zu-USB-Sticks)
 
 ## Installation
 
-1. Download the latest `Just-a-Display-x.y.zip` from [Releases](https://github.com/DanEdit/just-a-display/releases) and unzip it.
-2. Move **Just a Display.app** to your Applications folder.
-3. The app is not notarized by Apple, so on first launch macOS will block it. Open **System Settings › Privacy & Security** and click **Open Anyway**.
-4. Allow camera and microphone access when asked. The microphone permission is required to receive the capture card's audio.
+1. Lade die neueste `Just-a-Display-x.y.zip` unter [Releases](https://github.com/DanEdit/just-a-display/releases) herunter und entpacke sie.
+2. Verschiebe **Just a Display.app** in deinen Programme-Ordner.
+3. Die App ist nicht von Apple notarisiert, daher blockiert macOS sie beim ersten Start. Öffne **Systemeinstellungen › Datenschutz & Sicherheit** und klicke auf **Trotzdem öffnen**.
+4. Erlaube den Zugriff auf Kamera und Mikrofon, wenn danach gefragt wird. Die Mikrofon-Berechtigung ist nötig, um den Ton der Capture Card zu empfangen.
 
-## Building from source
+## Selbst bauen
 
-The project uses Xcode's new text-based project format, so a current version of Xcode is required.
+Das Projekt verwendet das neue textbasierte Projektformat von Xcode, daher wird eine aktuelle Xcode-Version benötigt.
 
-- **In Xcode:** Open `Just a Display.xcodeproj`, select your team under *Signing & Capabilities* (or use *Sign to Run Locally*), and press ⌘R.
-- **Release zip:** Run `Scripts/build-release.sh`. It creates a universal build in `build/`.
+- **In Xcode:** Öffne `Just a Display.xcodeproj`, wähle unter *Signing & Capabilities* dein Team (oder *Sign to Run Locally*) und drücke ⌘R.
+- **Release-Zip:** Führe `Scripts/build-release.sh` aus. Das Skript erstellt einen Universal-Build in `build/`.
 
-The app icon is drawn in code. To regenerate it, run `swift Scripts/make-icon.swift JustADisplay/Assets.xcassets/AppIcon.appiconset`.
+Das App-Icon wird per Code gezeichnet. Zum Neu-Erzeugen: `swift Scripts/make-icon.swift JustADisplay/Assets.xcassets/AppIcon.appiconset`.
 
-## License
+## Lizenz
 
 [MIT](LICENSE) © DanEdit
